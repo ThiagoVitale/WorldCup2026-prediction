@@ -1,0 +1,49 @@
+team,elo,elo_rank,date,source_url,team_code
+Spain,2165.0,1,2026-03-31,https://www.eloratings.net/Spain.tsv,ES
+Argentina,2113.0,2,2026-03-31,https://www.eloratings.net/Argentina.tsv,AR
+France,2081.0,3,2026-03-29,https://www.eloratings.net/France.tsv,FR
+England,2020.0,4,2026-03-31,https://www.eloratings.net/England.tsv,EN
+Portugal,1984.0,5,2026-03-31,https://www.eloratings.net/Portugal.tsv,PT
+Brazil,1984.0,5,2026-03-31,https://www.eloratings.net/Brazil.tsv,BR
+Colombia,1975.0,5,2026-03-29,https://www.eloratings.net/Colombia.tsv,CO
+Netherlands,1961.0,8,2026-03-31,https://www.eloratings.net/Netherlands.tsv,NL
+Ecuador,1933.0,9,2026-03-31,https://www.eloratings.net/Ecuador.tsv,EC
+Croatia,1930.0,10,2026-03-31,https://www.eloratings.net/Croatia.tsv,HR
+Germany,1923.0,11,2026-03-30,https://www.eloratings.net/Germany.tsv,DE
+Norway,1912.0,12,2026-03-31,https://www.eloratings.net/Norway.tsv,NO
+Japan,1904.0,13,2026-03-31,https://www.eloratings.net/Japan.tsv,JP
+Turkey,1902.0,14,2026-03-31,https://www.eloratings.net/Turkey.tsv,TR
+Uruguay,1892.0,15,2026-03-31,https://www.eloratings.net/Uruguay.tsv,UY
+Switzerland,1889.0,16,2026-03-31,https://www.eloratings.net/Switzerland.tsv,CH
+Senegal,1878.0,17,2026-03-31,https://www.eloratings.net/Senegal.tsv,SN
+Belgium,1866.0,19,2026-03-31,https://www.eloratings.net/Belgium.tsv,BE
+Mexico,1858.0,20,2026-03-31,https://www.eloratings.net/Mexico.tsv,MX
+Paraguay,1833.0,22,2026-03-31,https://www.eloratings.net/Paraguay.tsv,PY
+Austria,1827.0,23,2026-03-31,https://www.eloratings.net/Austria.tsv,AT
+Morocco,1821.0,24,2026-03-31,https://www.eloratings.net/Morocco.tsv,MA
+Canada,1784.0,25,2026-03-31,https://www.eloratings.net/Canada.tsv,CA
+Australia,1783.0,26,2026-03-31,https://www.eloratings.net/Australia.tsv,AU
+Scotland,1767.0,29,2026-03-31,https://www.eloratings.net/Scotland.tsv,SQ
+Iran,1760.0,31,2026-03-31,https://www.eloratings.net/Iran.tsv,IR
+South Korea,1752.0,32,2026-03-31,https://www.eloratings.net/South_Korea.tsv,KR
+Algeria,1743.0,35,2026-03-31,https://www.eloratings.net/Algeria.tsv,DZ
+Panama,1737.0,36,2026-03-31,https://www.eloratings.net/Panama.tsv,PA
+Uzbekistan,1727.0,40,2026-03-30,https://www.eloratings.net/Uzbekistan.tsv,UZ
+Czech Republic,1726.0,40,2026-03-31,https://www.eloratings.net/Czechia.tsv,CZ
+United States,1721.0,41,2026-03-31,https://www.eloratings.net/United_States.tsv,US
+Sweden,1719.0,43,2026-03-31,https://www.eloratings.net/Sweden.tsv,SE
+Jordan,1690.0,50,2026-03-31,https://www.eloratings.net/Jordan.tsv,JO
+Egypt,1689.0,51,2026-03-31,https://www.eloratings.net/Egypt.tsv,EG
+Ivory Coast,1676.0,52,2026-03-31,https://www.eloratings.net/Ivory_Coast.tsv,CI
+DR Congo,1655.0,54,2026-03-31,https://www.eloratings.net/DR_Congo.tsv,CD
+Tunisia,1636.0,58,2026-03-31,https://www.eloratings.net/Tunisia.tsv,TN
+Iraq,1607.0,63,2026-03-31,https://www.eloratings.net/Iraq.tsv,IQ
+New Zealand,1585.0,65,2026-03-30,https://www.eloratings.net/New_Zealand.tsv,NZ
+Bosnia and Herzegovina,1594.0,66,2026-03-31,https://www.eloratings.net/Bosnia_and_Herzegovina.tsv,BA
+Saudi Arabia,1568.0,71,2026-03-31,https://www.eloratings.net/Saudi_Arabia.tsv,SA
+Cape Verde,1549.0,73,2026-03-30,https://www.eloratings.net/Cape_Verde.tsv,CV
+Haiti,1532.0,77,2026-03-31,https://www.eloratings.net/Haiti.tsv,HT
+South Africa,1524.0,79,2026-03-31,https://www.eloratings.net/South_Africa.tsv,ZA
+Ghana,1505.0,82,2026-03-30,https://www.eloratings.net/Ghana.tsv,GH
+Curaçao,1436.0,90,2026-03-31,https://www.eloratings.net/Curacao.tsv,CW
+Qatar,1425.0,96,2025-12-07,https://www.eloratings.net/Qatar.tsv,QA

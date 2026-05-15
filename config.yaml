@@ -1,0 +1,61 @@
+project:
+  prediction_date: "2026-05-15"
+  random_seed: 2026
+
+paths:
+  historical_results: "data/raw/historical_results.csv"
+  elo_ratings: "data/raw/elo_ratings.csv"
+  fifa_rankings: "data/raw/fifa_rankings.csv"
+  fixture: "data/raw/fixture_2026.csv"
+  processed_matches: "data/processed/matches_cleaned.csv"
+  team_features: "data/processed/team_features.csv"
+  predictions: "outputs/predictions.csv"
+  expected_tables: "outputs/group_expected_tables.csv"
+  qualification: "outputs/qualification_probabilities.csv"
+  best_thirds: "outputs/best_thirds.csv"
+  report: "outputs/report.md"
+  figures_dir: "outputs/figures"
+
+data:
+  results_url: "https://raw.githubusercontent.com/martj42/international_results/master/results.csv"
+  elo_base_url: "https://www.eloratings.net"
+  training_start: "2014-01-01"
+  training_end: "2026-05-15"
+
+model:
+  recency_half_life_days: 1095
+  max_training_years: 12
+  min_team_matches_for_full_weight: 35
+  recent_form_matches: 10
+  recent_form_goal_diff_scale: 3.0
+  team_strength:
+    n_iterations: 50
+    min_attack: 0.40
+    max_attack: 2.20
+    min_defense_weakness: 0.35
+    max_defense_weakness: 1.90
+    opponent_elo_scale: 400.0
+    use_opponent_quality: true
+  match_weights:
+    friendly: 0.60
+    friendly_tournament: 0.75
+    nations_league: 0.95
+    qualifier: 1.30
+    continental: 1.55
+    world_cup: 2.00
+    other: 1.00
+  venue:
+    home_advantage_elo: 60
+    host_bonus_elo: 75
+  poisson:
+    max_goals: 10
+    min_lambda: 0.15
+    max_lambda: 4.50
+    elo_goal_weight: 0.32
+    form_goal_weight: 0.08
+    global_goal_prior: 1.42
+    rho: -0.06
+
+simulation:
+  n_simulations: 100000
+  fair_play_fallback: 0

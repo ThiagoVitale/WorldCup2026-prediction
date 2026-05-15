@@ -1,0 +1,73 @@
+match_number,match_id,date,group,team_a,team_b,team_a_position,team_b_position,venue,host_country,is_neutral,source
+1,A01,2026-06-11,A,Mexico,South Africa,1,2,Mexico City,Mexico,False,martj42/international_results future fixtures or static fallback
+2,A02,2026-06-11,A,South Korea,Czech Republic,3,4,Zapopan,Mexico,True,martj42/international_results future fixtures or static fallback
+3,B01,2026-06-12,B,Canada,Bosnia and Herzegovina,1,2,Toronto,Canada,False,martj42/international_results future fixtures or static fallback
+4,D01,2026-06-12,D,United States,Paraguay,1,2,Inglewood,United States,False,martj42/international_results future fixtures or static fallback
+5,B02,2026-06-13,B,Qatar,Switzerland,3,4,Santa Clara,United States,True,martj42/international_results future fixtures or static fallback
+6,C01,2026-06-13,C,Brazil,Morocco,1,2,East Rutherford,United States,True,martj42/international_results future fixtures or static fallback
+7,C02,2026-06-13,C,Haiti,Scotland,3,4,Foxborough,United States,True,martj42/international_results future fixtures or static fallback
+8,D02,2026-06-13,D,Australia,Turkey,3,4,Vancouver,Canada,True,martj42/international_results future fixtures or static fallback
+9,E01,2026-06-14,E,Germany,Curaçao,1,2,Houston,United States,True,martj42/international_results future fixtures or static fallback
+10,E02,2026-06-14,E,Ivory Coast,Ecuador,3,4,Philadelphia,United States,True,martj42/international_results future fixtures or static fallback
+11,F01,2026-06-14,F,Netherlands,Japan,1,2,Arlington,United States,True,martj42/international_results future fixtures or static fallback
+12,F02,2026-06-14,F,Sweden,Tunisia,3,4,Guadalupe,Mexico,True,martj42/international_results future fixtures or static fallback
+13,G01,2026-06-15,G,Belgium,Egypt,1,2,Seattle,United States,True,martj42/international_results future fixtures or static fallback
+14,G02,2026-06-15,G,Iran,New Zealand,3,4,Inglewood,United States,True,martj42/international_results future fixtures or static fallback
+15,H01,2026-06-15,H,Spain,Cape Verde,1,2,Atlanta,United States,True,martj42/international_results future fixtures or static fallback
+16,H02,2026-06-15,H,Saudi Arabia,Uruguay,3,4,Miami Gardens,United States,True,martj42/international_results future fixtures or static fallback
+17,I01,2026-06-16,I,France,Senegal,1,2,East Rutherford,United States,True,martj42/international_results future fixtures or static fallback
+18,I02,2026-06-16,I,Iraq,Norway,3,4,Foxborough,United States,True,martj42/international_results future fixtures or static fallback
+19,J01,2026-06-16,J,Argentina,Algeria,1,2,Kansas City,United States,True,martj42/international_results future fixtures or static fallback
+20,J02,2026-06-16,J,Austria,Jordan,3,4,Santa Clara,United States,True,martj42/international_results future fixtures or static fallback
+21,K01,2026-06-17,K,Portugal,DR Congo,1,2,Houston,United States,True,martj42/international_results future fixtures or static fallback
+22,K02,2026-06-17,K,Uzbekistan,Colombia,3,4,Mexico City,Mexico,True,martj42/international_results future fixtures or static fallback
+23,L01,2026-06-17,L,England,Croatia,1,2,Arlington,United States,True,martj42/international_results future fixtures or static fallback
+24,L02,2026-06-17,L,Ghana,Panama,3,4,Toronto,Canada,True,martj42/international_results future fixtures or static fallback
+25,A03,2026-06-18,A,Czech Republic,South Africa,4,2,Atlanta,United States,True,martj42/international_results future fixtures or static fallback
+26,A04,2026-06-18,A,Mexico,South Korea,1,3,Zapopan,Mexico,False,martj42/international_results future fixtures or static fallback
+27,B03,2026-06-18,B,Switzerland,Bosnia and Herzegovina,4,2,Inglewood,United States,True,martj42/international_results future fixtures or static fallback
+28,B04,2026-06-18,B,Canada,Qatar,1,3,Vancouver,Canada,False,martj42/international_results future fixtures or static fallback
+29,C03,2026-06-19,C,Scotland,Morocco,4,2,Foxborough,United States,True,martj42/international_results future fixtures or static fallback
+30,C04,2026-06-19,C,Brazil,Haiti,1,3,Philadelphia,United States,True,martj42/international_results future fixtures or static fallback
+31,D03,2026-06-19,D,United States,Australia,1,3,Seattle,United States,False,martj42/international_results future fixtures or static fallback
+32,D04,2026-06-19,D,Turkey,Paraguay,4,2,Santa Clara,United States,True,martj42/international_results future fixtures or static fallback
+33,E03,2026-06-20,E,Germany,Ivory Coast,1,3,Toronto,Canada,True,martj42/international_results future fixtures or static fallback
+34,E04,2026-06-20,E,Ecuador,Curaçao,4,2,Kansas City,United States,True,martj42/international_results future fixtures or static fallback
+35,F03,2026-06-20,F,Netherlands,Sweden,1,3,Houston,United States,True,martj42/international_results future fixtures or static fallback
+36,F04,2026-06-20,F,Tunisia,Japan,4,2,Guadalupe,Mexico,True,martj42/international_results future fixtures or static fallback
+37,G03,2026-06-21,G,Belgium,Iran,1,3,Inglewood,United States,True,martj42/international_results future fixtures or static fallback
+38,G04,2026-06-21,G,New Zealand,Egypt,4,2,Vancouver,Canada,True,martj42/international_results future fixtures or static fallback
+39,H03,2026-06-21,H,Spain,Saudi Arabia,1,3,Atlanta,United States,True,martj42/international_results future fixtures or static fallback
+40,H04,2026-06-21,H,Uruguay,Cape Verde,4,2,Miami Gardens,United States,True,martj42/international_results future fixtures or static fallback
+41,I03,2026-06-22,I,France,Iraq,1,3,Philadelphia,United States,True,martj42/international_results future fixtures or static fallback
+42,I04,2026-06-22,I,Norway,Senegal,4,2,East Rutherford,United States,True,martj42/international_results future fixtures or static fallback
+43,J03,2026-06-22,J,Argentina,Austria,1,3,Arlington,United States,True,martj42/international_results future fixtures or static fallback
+44,J04,2026-06-22,J,Jordan,Algeria,4,2,Santa Clara,United States,True,martj42/international_results future fixtures or static fallback
+45,K03,2026-06-23,K,Portugal,Uzbekistan,1,3,Houston,United States,True,martj42/international_results future fixtures or static fallback
+46,K04,2026-06-23,K,Colombia,DR Congo,4,2,Zapopan,Mexico,True,martj42/international_results future fixtures or static fallback
+47,L03,2026-06-23,L,England,Ghana,1,3,Foxborough,United States,True,martj42/international_results future fixtures or static fallback
+48,L04,2026-06-23,L,Panama,Croatia,4,2,Toronto,Canada,True,martj42/international_results future fixtures or static fallback
+49,A05,2026-06-24,A,Mexico,Czech Republic,1,4,Mexico City,Mexico,False,martj42/international_results future fixtures or static fallback
+50,A06,2026-06-24,A,South Africa,South Korea,2,3,Guadalupe,Mexico,True,martj42/international_results future fixtures or static fallback
+51,B05,2026-06-24,B,Canada,Switzerland,1,4,Vancouver,Canada,False,martj42/international_results future fixtures or static fallback
+52,B06,2026-06-24,B,Bosnia and Herzegovina,Qatar,2,3,Seattle,United States,True,martj42/international_results future fixtures or static fallback
+53,C05,2026-06-24,C,Scotland,Brazil,4,1,Miami Gardens,United States,True,martj42/international_results future fixtures or static fallback
+54,C06,2026-06-24,C,Morocco,Haiti,2,3,Atlanta,United States,True,martj42/international_results future fixtures or static fallback
+55,D05,2026-06-25,D,United States,Turkey,1,4,Inglewood,United States,False,martj42/international_results future fixtures or static fallback
+56,D06,2026-06-25,D,Paraguay,Australia,2,3,Santa Clara,United States,True,martj42/international_results future fixtures or static fallback
+57,E05,2026-06-25,E,Curaçao,Ivory Coast,2,3,Philadelphia,United States,True,martj42/international_results future fixtures or static fallback
+58,E06,2026-06-25,E,Ecuador,Germany,4,1,East Rutherford,United States,True,martj42/international_results future fixtures or static fallback
+59,F05,2026-06-25,F,Japan,Sweden,2,3,Arlington,United States,True,martj42/international_results future fixtures or static fallback
+60,F06,2026-06-25,F,Tunisia,Netherlands,4,1,Kansas City,United States,True,martj42/international_results future fixtures or static fallback
+61,G05,2026-06-26,G,Egypt,Iran,2,3,Seattle,United States,True,martj42/international_results future fixtures or static fallback
+62,G06,2026-06-26,G,New Zealand,Belgium,4,1,Vancouver,Canada,True,martj42/international_results future fixtures or static fallback
+63,H05,2026-06-26,H,Cape Verde,Saudi Arabia,2,3,Houston,United States,True,martj42/international_results future fixtures or static fallback
+64,H06,2026-06-26,H,Uruguay,Spain,4,1,Zapopan,Mexico,True,martj42/international_results future fixtures or static fallback
+65,I05,2026-06-26,I,Norway,France,4,1,Foxborough,United States,True,martj42/international_results future fixtures or static fallback
+66,I06,2026-06-26,I,Senegal,Iraq,2,3,Toronto,Canada,True,martj42/international_results future fixtures or static fallback
+67,J05,2026-06-27,J,Algeria,Austria,2,3,Kansas City,United States,True,martj42/international_results future fixtures or static fallback
+68,J06,2026-06-27,J,Jordan,Argentina,4,1,Arlington,United States,True,martj42/international_results future fixtures or static fallback
+69,K05,2026-06-27,K,Colombia,Portugal,4,1,Miami Gardens,United States,True,martj42/international_results future fixtures or static fallback
+70,K06,2026-06-27,K,DR Congo,Uzbekistan,2,3,Atlanta,United States,True,martj42/international_results future fixtures or static fallback
+71,L05,2026-06-27,L,Panama,England,4,1,East Rutherford,United States,True,martj42/international_results future fixtures or static fallback
+72,L06,2026-06-27,L,Croatia,Ghana,2,3,Philadelphia,United States,True,martj42/international_results future fixtures or static fallback
