@@ -1,0 +1,513 @@
+[
+  {
+    "clubName": "Bosnia-Herzegovina",
+    "clubLeague": {
+      "name": "World Cup",
+      "country": "",
+      "division": "",
+      "tablePosition": "",
+      "inLeagueSince": ""
+    },
+    "clubTrophies": [],
+    "clubDetails": {
+      "Squad size": "26",
+      "Average age": "26.4",
+      "Foreigners": "25",
+      "Confederation": "UEFA",
+      "FIFA World ranking": "Pos 65"
+    },
+    "totalMarketValue": "€150.70m",
+    "topArrivals": [],
+    "topDepartures": [],
+    "staff": [
+      {
+        "name": "Sergej Barbarez",
+        "position": "Manager",
+        "age": "54",
+        "nationality": [
+          "Bosnia-Herzegovina",
+          "Germany"
+        ],
+        "appointed": "19/04/2024"
+      },
+      {
+        "name": "Ninoslav Milenkovic",
+        "position": "Assistant Manager",
+        "age": "48",
+        "nationality": [
+          "Bosnia-Herzegovina",
+          "Serbia"
+        ],
+        "appointed": "04/05/2024"
+      },
+      {
+        "name": "Mirko Hrgovic",
+        "position": "Assistant Manager",
+        "age": "47",
+        "nationality": [
+          "Bosnia-Herzegovina",
+          "Croatia"
+        ],
+        "appointed": "04/05/2024"
+      },
+      {
+        "name": "Zlatan Bajramovic",
+        "position": "Assistant Manager",
+        "age": "46",
+        "nationality": [
+          "Bosnia-Herzegovina"
+        ],
+        "appointed": "04/05/2024"
+      },
+      {
+        "name": "Kenan Hasagic",
+        "position": "Goalkeeping Coach",
+        "age": "46",
+        "nationality": [
+          "Bosnia-Herzegovina"
+        ],
+        "appointed": "04/05/2024"
+      },
+      {
+        "name": "Jasmin Kolasinac",
+        "position": "Video Analyst",
+        "age": "37",
+        "nationality": [
+          "Serbia",
+          "Bosnia-Herzegovina"
+        ],
+        "appointed": "04/05/2024"
+      },
+      {
+        "name": "Rasmus Jansson",
+        "position": "Video Analyst",
+        "age": "29",
+        "nationality": [
+          "Finland"
+        ],
+        "appointed": "04/05/2024"
+      }
+    ],
+    "clubSquad": [
+      {
+        "number": "1",
+        "name": "",
+        "position": "Goalkeeper",
+        "specificPosition": "",
+        "age": "29",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€3.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "22",
+        "name": "",
+        "position": "Goalkeeper",
+        "specificPosition": "",
+        "age": "26",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€1.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Goalkeeper",
+        "specificPosition": "",
+        "age": "28",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€500k",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Goalkeeper",
+        "specificPosition": "",
+        "age": "23",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€500k",
+        "playerUrl": ""
+      },
+      {
+        "number": "5",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "31",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€10.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "23",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€4.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "4",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "21",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€3.50m",
+        "playerUrl": ""
+      },
+      {
+        "number": "21",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "27",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€2.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "3",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "26",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€1.70m",
+        "playerUrl": ""
+      },
+      {
+        "number": "18",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "28",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€1.50m",
+        "playerUrl": ""
+      },
+      {
+        "number": "2",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "26",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€1.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "34",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€400k",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "17",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "-",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "27",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€700k",
+        "playerUrl": ""
+      },
+      {
+        "number": "7",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "22",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€15.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "24",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€5.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Defender",
+        "specificPosition": "",
+        "age": "19",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€600k",
+        "playerUrl": ""
+      },
+      {
+        "number": "16",
+        "name": "",
+        "position": "Midfield",
+        "specificPosition": "",
+        "age": "27",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€5.50m",
+        "playerUrl": ""
+      },
+      {
+        "number": "14",
+        "name": "",
+        "position": "Midfield",
+        "specificPosition": "",
+        "age": "28",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€1.30m",
+        "playerUrl": ""
+      },
+      {
+        "number": "17",
+        "name": "",
+        "position": "Midfield",
+        "specificPosition": "",
+        "age": "26",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€1.20m",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Midfield",
+        "specificPosition": "",
+        "age": "23",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€3.50m",
+        "playerUrl": ""
+      },
+      {
+        "number": "6",
+        "name": "",
+        "position": "Midfield",
+        "specificPosition": "",
+        "age": "21",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€3.50m",
+        "playerUrl": ""
+      },
+      {
+        "number": "8",
+        "name": "",
+        "position": "Midfield",
+        "specificPosition": "",
+        "age": "22",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€3.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "13",
+        "name": "",
+        "position": "Midfield",
+        "specificPosition": "",
+        "age": "22",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€1.20m",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Midfield",
+        "specificPosition": "",
+        "age": "27",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€750k",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Midfield",
+        "specificPosition": "",
+        "age": "30",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€500k",
+        "playerUrl": ""
+      },
+      {
+        "number": "15",
+        "name": "",
+        "position": "Midfield",
+        "specificPosition": "",
+        "age": "23",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€600k",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Midfield",
+        "specificPosition": "",
+        "age": "30",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€2.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Attack",
+        "specificPosition": "",
+        "age": "22",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€1.50m",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Attack",
+        "specificPosition": "",
+        "age": "28",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€300k",
+        "playerUrl": ""
+      },
+      {
+        "number": "19",
+        "name": "",
+        "position": "Attack",
+        "specificPosition": "",
+        "age": "17",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "-",
+        "playerUrl": ""
+      },
+      {
+        "number": "20",
+        "name": "",
+        "position": "Attack",
+        "specificPosition": "",
+        "age": "19",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€3.50m",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Attack",
+        "specificPosition": "",
+        "age": "21",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€700k",
+        "playerUrl": ""
+      },
+      {
+        "number": "10",
+        "name": "",
+        "position": "Attack",
+        "specificPosition": "",
+        "age": "26",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€28.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "9",
+        "name": "",
+        "position": "Attack",
+        "specificPosition": "",
+        "age": "20",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€4.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "23",
+        "name": "",
+        "position": "Attack",
+        "specificPosition": "",
+        "age": "30",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€3.00m",
+        "playerUrl": ""
+      },
+      {
+        "number": "11",
+        "name": "",
+        "position": "Attack",
+        "specificPosition": "",
+        "age": "38",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€2.20m",
+        "playerUrl": ""
+      },
+      {
+        "number": "-",
+        "name": "",
+        "position": "Attack",
+        "specificPosition": "",
+        "age": "25",
+        "nationalities": [],
+        "contract": "",
+        "marketValue": "€1.00m",
+        "playerUrl": ""
+      }
+    ],
+    "clubUrl": "https://www.transfermarkt.com/bosnien-herzegowina/startseite/verein/3446"
+  }
+]

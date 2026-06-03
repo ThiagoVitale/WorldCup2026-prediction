@@ -46,7 +46,9 @@ def _simulate_group_arrays(
     model: PoissonGoalsModel,
     n: int,
     rng: np.random.Generator,
+    squad_quality_adjustments: dict[str, float] | None = None,
 ) -> tuple[list[str], np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    squad_quality_adjustments = squad_quality_adjustments or {}
     teams = sorted(set(group_fixture["team_a"]).union(group_fixture["team_b"]))
     team_index = {team: i for i, team in enumerate(teams)}
     points = np.zeros((n, len(teams)), dtype=np.int16)
@@ -57,7 +59,13 @@ def _simulate_group_arrays(
     for _, match in group_fixture.iterrows():
         team_a = match["team_a"]
         team_b = match["team_b"]
-        lambda_a, lambda_b = model.expected_goals(team_a, team_b, match.get("host_country"))
+        lambda_a, lambda_b = model.expected_goals(
+            team_a,
+            team_b,
+            match.get("host_country"),
+            squad_adj_a=float(squad_quality_adjustments.get(team_a, 1.0)),
+            squad_adj_b=float(squad_quality_adjustments.get(team_b, 1.0)),
+        )
         goals_a, goals_b = simulate_goals(lambda_a, lambda_b, n, rng)
         ia = team_index[team_a]
         ib = team_index[team_b]
@@ -165,6 +173,7 @@ def run_group_stage_simulation(
     team_features: pd.DataFrame,
     n_simulations: int,
     seed: int,
+    squad_quality_adjustments: dict[str, float] | None = None,
 ) -> SimulationOutputs:
     rng = np.random.default_rng(seed)
     features = team_features.set_index("team")
@@ -174,7 +183,13 @@ def run_group_stage_simulation(
 
     group_payloads = {}
     for group, group_fixture in fixture.groupby("group", sort=True):
-        group_payloads[group] = _simulate_group_arrays(group_fixture, model, n_simulations, rng)
+        group_payloads[group] = _simulate_group_arrays(
+            group_fixture,
+            model,
+            n_simulations,
+            rng,
+            squad_quality_adjustments=squad_quality_adjustments,
+        )
 
     fifa_ranks_by_group: dict[str, np.ndarray] = {}
     for group, payload in group_payloads.items():
