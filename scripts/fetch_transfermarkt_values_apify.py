@@ -17,7 +17,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.config import ensure_parent, root_path
-from src.teams import TEAM_ALIASES, tournament_teams
+from src.teams import normalize_team_name, tournament_teams
 
 
 APIFY_SYNC_ENDPOINT = "https://api.apify.com/v2/acts/data_xplorer~transfermarkt-api-scraper/run-sync-get-dataset-items"
@@ -141,10 +141,6 @@ def _read_json(path: str | Path) -> list[dict]:
     raise RuntimeError(f"Raw JSON at {source} is not a dataset item list.")
 
 
-def _normalise_name(value: Any) -> str:
-    return re.sub(r"\s+", " ", str(value or "")).strip().casefold()
-
-
 def parse_market_value(value: Any) -> int | None:
     if value is None or pd.isna(value):
         return None
@@ -251,41 +247,16 @@ def _is_player_like(item: dict) -> bool:
     return has_player_markers and not has_team_markers
 
 
-EXTRA_TEAM_ALIASES = {
-    "USA": "United States",
-    "United States": "United States",
-    "Korea Republic": "South Korea",
-    "South Korea": "South Korea",
-    "Czechia": "Czech Republic",
-    "Czech Republic": "Czech Republic",
-    "Turkiye": "Turkey",
-    "T\u00fcrkiye": "Turkey",
-    "Turkey": "Turkey",
-    "Cote d'Ivoire": "Ivory Coast",
-    "C\u00f4te d'Ivoire": "Ivory Coast",
-    "Ivory Coast": "Ivory Coast",
-    "DR Congo": "DR Congo",
-    "Democratic Republic of the Congo": "DR Congo",
-    "Congo DR": "DR Congo",
-}
+def _requested_lookup(requested_items: list[str]) -> set[str]:
+    return {normalize_team_name(item) for item in requested_items}
 
 
-def _requested_lookup(requested_items: list[str]) -> dict[str, str]:
-    requested_set = set(requested_items)
-    lookup = {_normalise_name(item): item for item in requested_items}
-    for alias, canonical in {**TEAM_ALIASES, **EXTRA_TEAM_ALIASES}.items():
-        if canonical in requested_set:
-            lookup[_normalise_name(alias)] = canonical
-            lookup[_normalise_name(canonical)] = canonical
-    return lookup
-
-
-def _team_name(item: dict, requested_lookup: dict[str, str]) -> str | None:
+def _team_name(item: dict, requested_lookup: set[str]) -> str | None:
     for key in ["team", "teamName", "nationalTeam", "clubName", "club", "query", "searchQuery", "input", "name", "title"]:
         value = item.get(key)
-        normalised = _normalise_name(value)
-        if normalised in requested_lookup:
-            return requested_lookup[normalised]
+        team = normalize_team_name(value)
+        if team in requested_lookup:
+            return team
     return None
 
 

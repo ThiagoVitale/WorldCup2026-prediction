@@ -7,6 +7,7 @@ import pandas as pd
 
 from src.models.poisson_model import PoissonGoalsModel
 from src.simulation.match_simulator import simulate_goals
+from src.simulation.tiebreakers import ThirdPlaceRecord, rank_group_indices, rank_third_placed_records
 
 
 @dataclass
@@ -87,86 +88,6 @@ def _simulate_group_arrays(
     return teams, points, gf, ga, h2h_goals
 
 
-def _split_indices(indices: list[int], values: np.ndarray, reverse: bool = True) -> list[list[int]]:
-    buckets: dict[int, list[int]] = {}
-    for idx in indices:
-        buckets.setdefault(int(values[idx]), []).append(idx)
-    return [buckets[value] for value in sorted(buckets.keys(), reverse=reverse)]
-
-
-def _h2h_triplet(idx: int, tied: list[int], h2h: np.ndarray) -> tuple[int, int, int]:
-    points = 0
-    goals_for = 0
-    goals_against = 0
-    for other in tied:
-        if other == idx:
-            continue
-        gf = int(h2h[idx, other])
-        ga = int(h2h[other, idx])
-        goals_for += gf
-        goals_against += ga
-        if gf > ga:
-            points += 3
-        elif gf == ga:
-            points += 1
-    return points, goals_for - goals_against, goals_for
-
-
-def _resolve_tie_fast(
-    tied: list[int],
-    points: np.ndarray,
-    gf: np.ndarray,
-    ga: np.ndarray,
-    fifa_ranks: np.ndarray,
-    h2h: np.ndarray,
-    criterion_index: int,
-) -> list[int]:
-    if len(tied) <= 1:
-        return tied
-
-    gd = gf - ga
-    criteria = [
-        (lambda i: _h2h_triplet(i, tied, h2h)[0], True),
-        (lambda i: _h2h_triplet(i, tied, h2h)[1], True),
-        (lambda i: _h2h_triplet(i, tied, h2h)[2], True),
-        (lambda i: int(gd[i]), True),
-        (lambda i: int(gf[i]), True),
-        (lambda i: 0, True),
-        (lambda i: int(fifa_ranks[i]), False),
-    ]
-    if criterion_index >= len(criteria):
-        return sorted(tied)
-
-    value_fn, reverse = criteria[criterion_index]
-    buckets: dict[int, list[int]] = {}
-    for idx in tied:
-        buckets.setdefault(int(value_fn(idx)), []).append(idx)
-    ordered_values = sorted(buckets.keys(), reverse=reverse)
-    if len(ordered_values) == 1:
-        return _resolve_tie_fast(tied, points, gf, ga, fifa_ranks, h2h, criterion_index + 1)
-
-    ranked: list[int] = []
-    for value in ordered_values:
-        ranked.extend(
-            _resolve_tie_fast(buckets[value], points, gf, ga, fifa_ranks, h2h, criterion_index + 1)
-        )
-    return ranked
-
-
-def _rank_indices_fast(
-    points: np.ndarray,
-    gf: np.ndarray,
-    ga: np.ndarray,
-    fifa_ranks: np.ndarray,
-    h2h: np.ndarray,
-) -> list[int]:
-    groups = _split_indices(list(range(len(points))), points, reverse=True)
-    ranked: list[int] = []
-    for group in groups:
-        ranked.extend(_resolve_tie_fast(group, points, gf, ga, fifa_ranks, h2h, criterion_index=0))
-    return ranked
-
-
 def run_group_stage_simulation(
     fixture: pd.DataFrame,
     model: PoissonGoalsModel,
@@ -174,6 +95,7 @@ def run_group_stage_simulation(
     n_simulations: int,
     seed: int,
     squad_quality_adjustments: dict[str, float] | None = None,
+    fair_play_fallback: int = 0,
 ) -> SimulationOutputs:
     rng = np.random.default_rng(seed)
     features = team_features.set_index("team")
@@ -192,25 +114,28 @@ def run_group_stage_simulation(
         )
 
     fifa_ranks_by_group: dict[str, np.ndarray] = {}
+    fair_play_by_group: dict[str, np.ndarray] = {}
     for group, payload in group_payloads.items():
         teams, points, gf, ga, _ = payload
         fifa_ranks_by_group[group] = np.array([fifa_rank_by_team[team] for team in teams], dtype=np.int16)
+        fair_play_by_group[group] = np.full(len(teams), int(fair_play_fallback), dtype=np.int16)
         for idx, team in enumerate(teams):
             summary[team]["sim_points"] += int(points[:, idx].sum())
             summary[team]["sim_goals_for"] += int(gf[:, idx].sum())
             summary[team]["sim_goals_against"] += int(ga[:, idx].sum())
 
     for sim_idx in range(n_simulations):
-        third_teams: list[tuple[str, str, int, int, int, int]] = []
+        third_teams: list[ThirdPlaceRecord] = []
 
         for group, payload in group_payloads.items():
             teams, points, gf, ga, h2h_goals = payload
-            ranking_indices = _rank_indices_fast(
+            ranking_indices = rank_group_indices(
                 points[sim_idx],
                 gf[sim_idx],
                 ga[sim_idx],
                 fifa_ranks_by_group[group],
                 h2h_goals[sim_idx],
+                fair_play_scores=fair_play_by_group[group],
             )
 
             for position, idx in enumerate(ranking_indices, start=1):
@@ -222,22 +147,20 @@ def run_group_stage_simulation(
                 elif position == 3:
                     summary[team]["third"] += 1
                     third_teams.append(
-                        (
+                        ThirdPlaceRecord(
                             team,
                             group,
                             int(points[sim_idx, idx]),
                             int(gf[sim_idx, idx] - ga[sim_idx, idx]),
                             int(gf[sim_idx, idx]),
                             int(fifa_ranks_by_group[group][idx]),
+                            int(fair_play_by_group[group][idx]),
                         )
                     )
 
-        third_ranking = sorted(
-            third_teams,
-            key=lambda x: (-x[2], -x[3], -x[4], x[5], x[0]),
-        )
+        third_ranking = rank_third_placed_records(third_teams)
         for rank_idx, team_stats in enumerate(third_ranking, start=1):
-            team = team_stats[0]
+            team = team_stats.team
             third_rank_counts[team][rank_idx - 1] += 1
             if rank_idx <= 8:
                 summary[team]["third_qualified"] += 1

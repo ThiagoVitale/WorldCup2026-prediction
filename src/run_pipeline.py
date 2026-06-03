@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
 
 import pandas as pd
 
@@ -105,6 +104,7 @@ def _is_stale_squad_quality(squad_quality_path: str, paths: dict) -> bool:
 
     quality_mtime = quality_path.stat().st_mtime
     for key, default in [
+        ("squad_features", "data/processed/squad_features.csv"),
         ("transfermarkt_values", "data/raw/transfermarkt_values.csv"),
         ("injury_report", "data/raw/injury_report.csv"),
     ]:
@@ -247,10 +247,16 @@ def _write_and_print_squad_quality_report(
     if not top10_value.empty:
         top10_value["squad_value_eur"] = top10_value["squad_value_eur"].map(_format_value)
     value_fallback_teams = quality.loc[quality["squad_value_eur"].isna(), ["team"]].copy()
+    market_fallback_text = (
+        "Market value fallback teams: none"
+        if value_fallback_teams.empty
+        else "Market value fallback teams:\n" + value_fallback_teams["team"].to_string(index=False)
+    )
+    has_real_injury_data = "injuries" in adjustment_mode
     injury_note = (
-        "No real injury_report.csv was used; injury_penalty is neutral for all teams."
-        if "injuries" not in adjustment_mode
-        else "Real injury_report.csv was detected and injury_penalty was included."
+        "Real injury_report.csv was detected and injury_penalty was included."
+        if has_real_injury_data
+        else "No real injury_report.csv was found. Injury penalty is neutral for all teams."
     )
 
     valid_values = quality.dropna(subset=["squad_value_eur"]).copy()
@@ -309,8 +315,11 @@ def _write_and_print_squad_quality_report(
     print(top10.head(5).to_string(index=False))
     print("\nBottom 5 equipos por squad_quality_adjustment:")
     print(bottom10.head(5).to_string(index=False))
-    print("\nEquipos con mayor injury_impact_score:")
-    print(injury_top.to_string(index=False))
+    print(f"\n{market_fallback_text}")
+    print(f"\nInjury data: {injury_note}")
+    if has_real_injury_data:
+        print("\nEquipos con mayor injury_impact_score:")
+        print(injury_top.to_string(index=False))
     print("\nEquipo mas joven:")
     print(youngest.to_string(index=False))
     print("\nEquipo mas veterano:")
@@ -330,9 +339,18 @@ def _write_and_print_squad_quality_report(
             "## Top 10 Squad Quality\n" + _markdown_table(top10, ["team", "squad_quality_adjustment"]),
             "## Bottom 10 Squad Quality\n" + _markdown_table(bottom10, ["team", "squad_quality_adjustment"]),
             "## Top 10 Squad Value\n" + _markdown_table(top10_value, ["team", "squad_value_eur"]),
-            "## Value Fallback Teams\n" + _markdown_table(value_fallback_teams, ["team"]),
-            f"## Injury Data Note\n{injury_note}",
-            "## Highest Injury Impact\n" + _markdown_table(injury_top, ["team", "injury_impact_score", "key_absences"]),
+            "## Market Value Fallback Teams\n"
+            + (
+                "Market value fallback teams: none"
+                if value_fallback_teams.empty
+                else _markdown_table(value_fallback_teams, ["team"])
+            ),
+            f"## Injury data\n{injury_note}",
+            *(
+                ["## Highest Injury Impact\n" + _markdown_table(injury_top, ["team", "injury_impact_score", "key_absences"])]
+                if has_real_injury_data
+                else []
+            ),
             "## Youngest Team\n" + _markdown_table(youngest, ["team", "avg_age"]),
             "## Oldest Team\n" + _markdown_table(oldest, ["team", "avg_age"]),
             "## Most Valuable Team\n" + _markdown_table(most_valuable, ["team", "squad_value_eur"]),
@@ -400,6 +418,7 @@ def run(download: bool, simulations: int | None, config_path: str = "config.yaml
         n_simulations=n_simulations,
         seed=int(config["project"]["random_seed"]),
         squad_quality_adjustments=squad_adjustments,
+        fair_play_fallback=int(config.get("simulation", {}).get("fair_play_fallback", 0)),
     )
     write_csv(sim.expected_tables, paths["expected_tables"])
     write_csv(sim.qualification, paths["qualification"])

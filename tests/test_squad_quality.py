@@ -7,6 +7,8 @@ from src.features.squad_quality import (
     build_squad_quality_adjustments,
     normalize_to_range,
 )
+from src.run_pipeline import _is_stale_squad_quality
+from src.run_pipeline import _write_and_print_squad_quality_report
 
 
 def test_build_injury_impact_applies_position_weights_status_and_cap(tmp_path) -> None:
@@ -271,3 +273,120 @@ def test_normalize_to_range_returns_one_when_raw_scores_are_equal() -> None:
     result = normalize_to_range(pd.Series([0.5, 0.5, 0.5]), 0.94, 1.06)
 
     assert result.tolist() == [1.0, 1.0, 1.0]
+
+
+def test_squad_quality_is_stale_when_squad_features_is_newer(tmp_path) -> None:
+    squad_quality_path = tmp_path / "squad_quality.csv"
+    squad_features_path = tmp_path / "squad_features.csv"
+    transfermarkt_path = tmp_path / "transfermarkt_values.csv"
+
+    pd.DataFrame([{"team": "A", "adjustment_mode": "market_only_adjustment_0_94_1_06"}]).to_csv(
+        squad_quality_path,
+        index=False,
+    )
+    pd.DataFrame([{"team": "A"}]).to_csv(transfermarkt_path, index=False)
+    pd.DataFrame([{"team": "A"}]).to_csv(squad_features_path, index=False)
+
+    old_time = 1_700_000_000
+    new_time = old_time + 10
+    squad_quality_path.touch()
+    transfermarkt_path.touch()
+    squad_features_path.touch()
+    import os
+
+    os.utime(squad_quality_path, (old_time, old_time))
+    os.utime(transfermarkt_path, (old_time, old_time))
+    os.utime(squad_features_path, (new_time, new_time))
+
+    assert _is_stale_squad_quality(
+        str(squad_quality_path),
+        {
+            "squad_features": str(squad_features_path),
+            "transfermarkt_values": str(transfermarkt_path),
+            "injury_report": str(tmp_path / "injury_report.csv"),
+        },
+    )
+
+
+def test_squad_quality_is_stale_when_transfermarkt_values_is_newer(tmp_path) -> None:
+    squad_quality_path = tmp_path / "squad_quality.csv"
+    squad_features_path = tmp_path / "squad_features.csv"
+    transfermarkt_path = tmp_path / "transfermarkt_values.csv"
+
+    pd.DataFrame([{"team": "A", "adjustment_mode": "market_only_adjustment_0_94_1_06"}]).to_csv(
+        squad_quality_path,
+        index=False,
+    )
+    pd.DataFrame([{"team": "A"}]).to_csv(squad_features_path, index=False)
+    pd.DataFrame([{"team": "A"}]).to_csv(transfermarkt_path, index=False)
+
+    old_time = 1_700_000_000
+    new_time = old_time + 10
+    import os
+
+    os.utime(squad_quality_path, (old_time, old_time))
+    os.utime(squad_features_path, (old_time, old_time))
+    os.utime(transfermarkt_path, (new_time, new_time))
+
+    assert _is_stale_squad_quality(
+        str(squad_quality_path),
+        {
+            "squad_features": str(squad_features_path),
+            "transfermarkt_values": str(transfermarkt_path),
+            "injury_report": str(tmp_path / "injury_report.csv"),
+        },
+    )
+
+
+def test_squad_quality_report_omits_zero_injury_ranking_without_real_injury_data(tmp_path, capsys) -> None:
+    squad_quality = pd.DataFrame(
+        [
+            {
+                "team": "A",
+                "avg_age": 27.0,
+                "squad_value_eur": 100_000_000,
+                "squad_value_score": 0.5,
+                "age_score": 1.0,
+                "injury_penalty": 1.0,
+                "squad_quality_adjustment": 1.0,
+                "key_absences": "",
+                "adjustment_mode": "market_only_adjustment_0_94_1_06",
+            },
+            {
+                "team": "B",
+                "avg_age": 28.0,
+                "squad_value_eur": 90_000_000,
+                "squad_value_score": 0.4,
+                "age_score": 0.95,
+                "injury_penalty": 1.0,
+                "squad_quality_adjustment": 0.99,
+                "key_absences": "",
+                "adjustment_mode": "market_only_adjustment_0_94_1_06",
+            },
+        ]
+    )
+    injury_impact = pd.DataFrame(
+        [
+            {"team": "A", "injury_impact_score": 0.0, "key_absences": ""},
+            {"team": "B", "injury_impact_score": 0.0, "key_absences": ""},
+        ]
+    )
+
+    class FakeModel:
+        features = {}
+
+    output_path = tmp_path / "squad_quality_report.md"
+    _write_and_print_squad_quality_report(
+        squad_quality=squad_quality,
+        injury_impact=injury_impact,
+        model=FakeModel(),
+        fixture=pd.DataFrame(columns=["team_a", "team_b", "host_country"]),
+        adjustments={"A": 1.0, "B": 0.99},
+        output_path=str(output_path),
+    )
+
+    report = output_path.read_text(encoding="utf-8")
+    assert "## Injury data" in report
+    assert "No real injury_report.csv was found. Injury penalty is neutral for all teams." in report
+    assert "## Highest Injury Impact" not in report
+    assert "Equipos con mayor injury_impact_score" not in capsys.readouterr().out

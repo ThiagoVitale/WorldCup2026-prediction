@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -10,70 +11,51 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.config import root_path
+from src.teams import to_spanish_team_name
 
 
 INPUT_PATH = "outputs/group_stage_predictions_adjusted.csv"
 OUTPUT_MD = "outputs/final_results_to_enter.md"
 OUTPUT_CSV = "outputs/final_results_to_enter.csv"
-
-SPANISH_TEAM_NAMES = {
-    "Mexico": "Mexico",
-    "South Africa": "Sudafrica",
-    "South Korea": "Corea del Sur",
-    "Czech Republic": "Republica Checa",
-    "Canada": "Canada",
-    "Bosnia and Herzegovina": "Bosnia y Herzegovina",
-    "Qatar": "Qatar",
-    "Switzerland": "Suiza",
-    "Brazil": "Brasil",
-    "Morocco": "Marruecos",
-    "Haiti": "Haiti",
-    "Scotland": "Escocia",
-    "United States": "Estados Unidos",
-    "Paraguay": "Paraguay",
-    "Australia": "Australia",
-    "Turkey": "Turquia",
-    "Germany": "Alemania",
-    "Cura\u00e7ao": "Curazao",
-    "Ivory Coast": "Costa de Marfil",
-    "Ecuador": "Ecuador",
-    "Netherlands": "Paises Bajos",
-    "Japan": "Japon",
-    "Sweden": "Suecia",
-    "Tunisia": "Tunez",
-    "Belgium": "Belgica",
-    "Egypt": "Egipto",
-    "Iran": "Iran",
-    "New Zealand": "Nueva Zelanda",
-    "Spain": "Espana",
-    "Cape Verde": "Cabo Verde",
-    "Saudi Arabia": "Arabia Saudita",
-    "Uruguay": "Uruguay",
-    "France": "Francia",
-    "Senegal": "Senegal",
-    "Iraq": "Irak",
-    "Norway": "Noruega",
-    "Argentina": "Argentina",
-    "Algeria": "Argelia",
-    "Austria": "Austria",
-    "Jordan": "Jordania",
-    "Portugal": "Portugal",
-    "DR Congo": "RD Congo",
-    "Uzbekistan": "Uzbekistan",
-    "Colombia": "Colombia",
-    "England": "Inglaterra",
-    "Croatia": "Croacia",
-    "Ghana": "Ghana",
-    "Panama": "Panama",
-}
-
+FRESHNESS_SOURCES = [
+    "outputs/predictions.csv",
+    "data/processed/squad_quality.csv",
+]
 
 def _display_team(team: str) -> str:
-    return SPANISH_TEAM_NAMES.get(team, team)
+    return to_spanish_team_name(team)
 
 
-def export_final_results() -> tuple[Path, Path, int]:
-    predictions = pd.read_csv(root_path(INPUT_PATH))
+def _warn_or_raise(message: str, strict: bool) -> None:
+    if strict:
+        raise RuntimeError(message)
+    print(f"WARNING: {message}", file=sys.stderr)
+
+
+def _warn_if_stale(input_path: Path, strict: bool) -> None:
+    stale_sources = []
+    for source in FRESHNESS_SOURCES:
+        source_path = root_path(source)
+        if source_path.exists() and source_path.stat().st_mtime > input_path.stat().st_mtime:
+            stale_sources.append(str(source_path))
+    if stale_sources:
+        _warn_or_raise(
+            f"{input_path} is older than source files {stale_sources}. "
+            "Run python scripts/export_adjusted_group_results.py before exporting final results.",
+            strict,
+        )
+
+
+def export_final_results(strict: bool = False) -> tuple[Path, Path, int]:
+    input_path = root_path(INPUT_PATH)
+    if not input_path.exists():
+        raise FileNotFoundError(
+            f"Missing required input {input_path}. "
+            "Run python scripts/export_adjusted_group_results.py before exporting final results."
+        )
+    _warn_if_stale(input_path, strict)
+
+    predictions = pd.read_csv(input_path)
     required = ["date", "group", "team_a", "team_b", "recommended_score", "expected_winner"]
     missing = [column for column in required if column not in predictions.columns]
     if missing:
@@ -98,13 +80,24 @@ def export_final_results() -> tuple[Path, Path, int]:
     return output_md, output_csv, len(predictions)
 
 
-def main() -> None:
-    output_md, output_csv, n_rows = export_final_results()
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Export final group-stage results to enter.")
+    parser.add_argument("--strict", action="store_true", help="Treat stale input warnings as errors.")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    try:
+        output_md, output_csv, n_rows = export_final_results(strict=args.strict)
+    except (FileNotFoundError, RuntimeError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
     print(f"partidos exportados: {n_rows}")
     print(f"Markdown: {output_md}")
     print(f"CSV: {output_csv}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
-
+    raise SystemExit(main())

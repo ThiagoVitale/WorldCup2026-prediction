@@ -23,15 +23,16 @@ def dixon_coles_correction(score_a: int, score_b: int, lambda_a: float, lambda_b
 
 
 class DixonColesModel:
-    """Placeholder for a future low-score correlation correction.
+    """Legacy placeholder kept for compatibility with earlier experiments.
 
-    The current production model intentionally uses independent Poisson goals.
-    This class marks the extension point for estimating rho and applying the
-    Dixon-Coles adjustment to 0-0, 1-0, 0-1, and 1-1 scorelines.
+    The production Dixon-Coles low-score correction is applied by
+    ``PoissonGoalsModel`` through ``dixon_coles_correction`` in this module.
+    This class is not used by the pipeline and remains only as a compatibility
+    marker for old exploratory code that imported a model-shaped object.
     """
 
     def fit(self, *args, **kwargs):
-        raise NotImplementedError("Dixon-Coles fitting is not implemented yet.")
+        raise NotImplementedError("Standalone DixonColesModel fitting is not implemented.")
 
     def predict_match(self, *args, **kwargs):
-        raise NotImplementedError("Use PoissonGoalsModel until Dixon-Coles is implemented.")
+        raise NotImplementedError("Use PoissonGoalsModel; Dixon-Coles correction is applied there.")

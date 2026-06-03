@@ -14,7 +14,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.config import ensure_parent, load_config, root_path
-from src.teams import CURACAO, TEAM_ALIASES, normalize_team, tournament_teams
+from src.teams import SPANISH_TEAM_ALIASES, TEAM_ALIASES, normalize_team_name, tournament_teams
 
 
 SQUAD_COLUMNS = [
@@ -42,59 +42,6 @@ FEATURE_COLUMNS = [
     "n_forwards",
     "coach_name",
 ]
-
-SPANISH_TEAM_ALIASES = {
-    "Alemania": "Germany",
-    "Argelia": "Algeria",
-    "Arabia Saudi": "Saudi Arabia",
-    "Arabia Saudita": "Saudi Arabia",
-    "Australia": "Australia",
-    "Austria": "Austria",
-    "Belgica": "Belgium",
-    "Bosnia y Herzegovina": "Bosnia and Herzegovina",
-    "Brasil": "Brazil",
-    "Cabo Verde": "Cape Verde",
-    "Canada": "Canada",
-    "Catar": "Qatar",
-    "Colombia": "Colombia",
-    "Corea del Sur": "South Korea",
-    "Costa de Marfil": "Ivory Coast",
-    "Croacia": "Croatia",
-    "Curazao": CURACAO,
-    "Ecuador": "Ecuador",
-    "Egipto": "Egypt",
-    "Escocia": "Scotland",
-    "Espana": "Spain",
-    "Estados Unidos": "United States",
-    "Francia": "France",
-    "Ghana": "Ghana",
-    "Haiti": "Haiti",
-    "Inglaterra": "England",
-    "Iran": "Iran",
-    "Irak": "Iraq",
-    "Iraq": "Iraq",
-    "Japon": "Japan",
-    "Jordania": "Jordan",
-    "Marruecos": "Morocco",
-    "Mexico": "Mexico",
-    "Noruega": "Norway",
-    "Nueva Zelanda": "New Zealand",
-    "Paises Bajos": "Netherlands",
-    "Panama": "Panama",
-    "Paraguay": "Paraguay",
-    "Portugal": "Portugal",
-    "RD Congo": "DR Congo",
-    "Republica Checa": "Czech Republic",
-    "Republica Democratica del Congo": "DR Congo",
-    "Senegal": "Senegal",
-    "Sudafrica": "South Africa",
-    "Suecia": "Sweden",
-    "Suiza": "Switzerland",
-    "Tunez": "Tunisia",
-    "Turquia": "Turkey",
-    "Uruguay": "Uruguay",
-    "Uzbekistan": "Uzbekistan",
-}
 
 POSITION_TOKENS = {
     "GK": "goalkeeper",
@@ -237,7 +184,7 @@ def _parse_player_line(team: str, line: str) -> dict[str, object] | None:
 
     first_name, last_name, shirt_name = _split_name(full_name)
     return {
-        "team": normalize_team(team),
+        "team": normalize_team_name(team),
         "shirt_number": shirt_number,
         "full_name": full_name,
         "first_name": first_name,
@@ -260,7 +207,7 @@ def _parse_coach_line(team: str, line: str) -> dict[str, object] | None:
         return None
     first_name, last_name, shirt_name = _split_name(full_name)
     return {
-        "team": normalize_team(team),
+        "team": normalize_team_name(team),
         "shirt_number": pd.NA,
         "full_name": full_name,
         "first_name": first_name,

@@ -1,14 +1,23 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+import re
+import unicodedata
 
 
 CURACAO = "Cura\u00e7ao"
 
 
+def _fold_team_name(value: object) -> str:
+    text = str(value or "").replace("\u2018", "'").replace("\u2019", "'")
+    normalized = unicodedata.normalize("NFKD", text)
+    ascii_text = "".join(ch for ch in normalized if not unicodedata.combining(ch))
+    return re.sub(r"\s+", " ", ascii_text).strip().casefold()
+
+
 TEAM_ALIASES: dict[str, str] = {
     "USA": "United States",
     "US": "United States",
+    "United States": "United States",
     "United States of America": "United States",
     "Korea Republic": "South Korea",
     "Republic of Korea": "South Korea",
@@ -34,6 +43,7 @@ TEAM_ALIASES: dict[str, str] = {
     "Iran": "Iran",
     "Bosnia-Herzegovina": "Bosnia and Herzegovina",
     "Bosnia & Herzegovina": "Bosnia and Herzegovina",
+    "Bosnia and Herzegovina": "Bosnia and Herzegovina",
 }
 
 
@@ -96,13 +106,6 @@ HOST_COUNTRIES = {
 }
 
 
-@dataclass(frozen=True)
-class TeamInGroup:
-    group: str
-    position: int
-    team: str
-
-
 GROUPS: dict[str, list[str]] = {
     "A": ["Mexico", "South Africa", "South Korea", "Czech Republic"],
     "B": ["Canada", "Bosnia and Herzegovina", "Qatar", "Switzerland"],
@@ -117,6 +120,71 @@ GROUPS: dict[str, list[str]] = {
     "K": ["Portugal", "DR Congo", "Uzbekistan", "Colombia"],
     "L": ["England", "Croatia", "Ghana", "Panama"],
 }
+
+TOURNAMENT_TEAMS: list[str] = [team for teams in GROUPS.values() for team in teams]
+
+SPANISH_TEAM_NAMES: dict[str, str] = {
+    "Mexico": "Mexico",
+    "South Africa": "Sudafrica",
+    "South Korea": "Corea del Sur",
+    "Czech Republic": "Republica Checa",
+    "Canada": "Canada",
+    "Bosnia and Herzegovina": "Bosnia y Herzegovina",
+    "Qatar": "Qatar",
+    "Switzerland": "Suiza",
+    "Brazil": "Brasil",
+    "Morocco": "Marruecos",
+    "Haiti": "Haiti",
+    "Scotland": "Escocia",
+    "United States": "Estados Unidos",
+    "Paraguay": "Paraguay",
+    "Australia": "Australia",
+    "Turkey": "Turquia",
+    "Germany": "Alemania",
+    CURACAO: "Curazao",
+    "Ivory Coast": "Costa de Marfil",
+    "Ecuador": "Ecuador",
+    "Netherlands": "Paises Bajos",
+    "Japan": "Japon",
+    "Sweden": "Suecia",
+    "Tunisia": "Tunez",
+    "Belgium": "Belgica",
+    "Egypt": "Egipto",
+    "Iran": "Iran",
+    "New Zealand": "Nueva Zelanda",
+    "Spain": "Espana",
+    "Cape Verde": "Cabo Verde",
+    "Saudi Arabia": "Arabia Saudita",
+    "Uruguay": "Uruguay",
+    "France": "Francia",
+    "Senegal": "Senegal",
+    "Iraq": "Irak",
+    "Norway": "Noruega",
+    "Argentina": "Argentina",
+    "Algeria": "Argelia",
+    "Austria": "Austria",
+    "Jordan": "Jordania",
+    "Portugal": "Portugal",
+    "DR Congo": "RD Congo",
+    "Uzbekistan": "Uzbekistan",
+    "Colombia": "Colombia",
+    "England": "Inglaterra",
+    "Croatia": "Croacia",
+    "Ghana": "Ghana",
+    "Panama": "Panama",
+}
+
+SPANISH_TEAM_ALIASES: dict[str, str] = {
+    spanish_name: team for team, spanish_name in SPANISH_TEAM_NAMES.items()
+}
+SPANISH_TEAM_ALIASES.update(
+    {
+        "Arabia Saudi": "Saudi Arabia",
+        "Catar": "Qatar",
+        "Iraq": "Iraq",
+        "Republica Democratica del Congo": "DR Congo",
+    }
+)
 
 CONFEDERATION_BY_TEAM = {
     # UEFA
@@ -219,10 +287,28 @@ FIFA_RANKING_APRIL_2026: dict[str, int] = {
 }
 
 
+def _build_team_name_lookup() -> dict[str, str]:
+    lookup = {_fold_team_name(team): team for team in TOURNAMENT_TEAMS}
+    lookup.update({_fold_team_name(alias): canonical for alias, canonical in TEAM_ALIASES.items()})
+    return lookup
+
+
+_TEAM_NAME_LOOKUP = _build_team_name_lookup()
+
+
+def normalize_team_name(name: str) -> str:
+    cleaned = re.sub(r"\s+", " ", str(name or "")).strip()
+    return _TEAM_NAME_LOOKUP.get(_fold_team_name(cleaned), cleaned)
+
+
 def normalize_team(name: str) -> str:
-    cleaned = str(name).strip()
-    return TEAM_ALIASES.get(cleaned, cleaned)
+    return normalize_team_name(name)
 
 
 def tournament_teams() -> list[str]:
-    return [team for teams in GROUPS.values() for team in teams]
+    return list(TOURNAMENT_TEAMS)
+
+
+def to_spanish_team_name(name: str) -> str:
+    canonical = normalize_team_name(name)
+    return SPANISH_TEAM_NAMES.get(canonical, canonical)

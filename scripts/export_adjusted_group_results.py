@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 from typing import Any
@@ -13,6 +14,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from src.config import load_config, root_path
 from src.data.load_datasets import load_fixture
 from src.models.poisson_model import PoissonGoalsModel
+from src.teams import to_spanish_team_name
 
 
 CSV_COLUMNS = [
@@ -33,58 +35,6 @@ CSV_COLUMNS = [
     "team_a_adjustment",
     "team_b_adjustment",
 ]
-
-SPANISH_TEAM_NAMES = {
-    "Mexico": "Mexico",
-    "South Africa": "Sudafrica",
-    "South Korea": "Corea del Sur",
-    "Czech Republic": "Republica Checa",
-    "Canada": "Canada",
-    "Bosnia and Herzegovina": "Bosnia y Herzegovina",
-    "Qatar": "Qatar",
-    "Switzerland": "Suiza",
-    "Brazil": "Brasil",
-    "Morocco": "Marruecos",
-    "Haiti": "Haiti",
-    "Scotland": "Escocia",
-    "United States": "Estados Unidos",
-    "Paraguay": "Paraguay",
-    "Australia": "Australia",
-    "Turkey": "Turquia",
-    "Germany": "Alemania",
-    "Cura\u00e7ao": "Curazao",
-    "Ivory Coast": "Costa de Marfil",
-    "Ecuador": "Ecuador",
-    "Netherlands": "Paises Bajos",
-    "Japan": "Japon",
-    "Sweden": "Suecia",
-    "Tunisia": "Tunez",
-    "Belgium": "Belgica",
-    "Egypt": "Egipto",
-    "Iran": "Iran",
-    "New Zealand": "Nueva Zelanda",
-    "Spain": "Espana",
-    "Cape Verde": "Cabo Verde",
-    "Saudi Arabia": "Arabia Saudita",
-    "Uruguay": "Uruguay",
-    "France": "Francia",
-    "Senegal": "Senegal",
-    "Iraq": "Irak",
-    "Norway": "Noruega",
-    "Argentina": "Argentina",
-    "Algeria": "Argelia",
-    "Austria": "Austria",
-    "Jordan": "Jordania",
-    "Portugal": "Portugal",
-    "DR Congo": "RD Congo",
-    "Uzbekistan": "Uzbekistan",
-    "Colombia": "Colombia",
-    "England": "Inglaterra",
-    "Croatia": "Croacia",
-    "Ghana": "Ghana",
-    "Panama": "Panama",
-}
-
 
 def _expected_winner(score: str, team_a: str, team_b: str) -> str:
     goals_a_text, goals_b_text = str(score).split("-", maxsplit=1)
@@ -182,7 +132,7 @@ def choose_recommended_score(
 
 
 def _display_team(team: str) -> str:
-    return SPANISH_TEAM_NAMES.get(team, team)
+    return to_spanish_team_name(team)
 
 
 def _markdown_table(df: pd.DataFrame, columns: list[str]) -> str:
@@ -195,6 +145,35 @@ def _markdown_table(df: pd.DataFrame, columns: list[str]) -> str:
         for _, row in df[columns].iterrows()
     ]
     return "\n".join([header, divider, *rows])
+
+
+def _warn_or_raise(message: str, strict: bool) -> None:
+    if strict:
+        raise RuntimeError(message)
+    print(f"WARNING: {message}", file=sys.stderr)
+
+
+def _validate_impact_freshness(impact_path: Path, paths: dict, strict: bool) -> None:
+    if not impact_path.exists():
+        print(
+            "WARNING: outputs/squad_adjustment_impact.csv does not exist; "
+            "the adjusted report will omit base-vs-adjusted score changes. "
+            "Run python scripts/compare_squad_adjustment_impact.py for the full section.",
+            file=sys.stderr,
+        )
+        return
+
+    sources = [
+        root_path(paths.get("squad_quality", "data/processed/squad_quality.csv")),
+        root_path(paths.get("predictions", "outputs/predictions.csv")),
+    ]
+    stale_sources = [str(source) for source in sources if source.exists() and source.stat().st_mtime > impact_path.stat().st_mtime]
+    if stale_sources:
+        _warn_or_raise(
+            f"{impact_path} is older than source files {stale_sources}. "
+            "Run python scripts/compare_squad_adjustment_impact.py before exporting adjusted results.",
+            strict,
+        )
 
 
 def _winner_change_frame(impact: pd.DataFrame) -> pd.DataFrame:
@@ -272,7 +251,7 @@ def _build_markdown(predictions: pd.DataFrame, impact: pd.DataFrame) -> str:
     return "\n\n".join(sections)
 
 
-def export_adjusted_group_results(config_path: str = "config.yaml") -> tuple[pd.DataFrame, pd.DataFrame]:
+def export_adjusted_group_results(config_path: str = "config.yaml", strict: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
     config = load_config(config_path)
     paths = config["paths"]
     fixture = load_fixture(paths["fixture"])
@@ -330,6 +309,7 @@ def export_adjusted_group_results(config_path: str = "config.yaml") -> tuple[pd.
 
     predictions = pd.DataFrame(rows, columns=CSV_COLUMNS)
     impact_path = root_path("outputs/squad_adjustment_impact.csv")
+    _validate_impact_freshness(impact_path, paths, strict)
     impact = pd.read_csv(impact_path) if impact_path.exists() else pd.DataFrame()
 
     output_csv = root_path("outputs/group_stage_predictions_adjusted.csv")
@@ -340,8 +320,20 @@ def export_adjusted_group_results(config_path: str = "config.yaml") -> tuple[pd.
     return predictions, impact
 
 
-def main() -> None:
-    predictions, impact = export_adjusted_group_results()
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Export adjusted group-stage predictions.")
+    parser.add_argument("--config", default="config.yaml", help="Path to config YAML.")
+    parser.add_argument("--strict", action="store_true", help="Treat stale impact warnings as errors.")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    try:
+        predictions, impact = export_adjusted_group_results(config_path=args.config, strict=args.strict)
+    except (RuntimeError, FileNotFoundError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
     score_changes = _winner_change_frame(impact)
     winner_changed = 0
     if not score_changes.empty:
@@ -355,7 +347,8 @@ def main() -> None:
     print(f"cambios de ganador esperado: {winner_changed}")
     print(f"CSV: {root_path('outputs/group_stage_predictions_adjusted.csv')}")
     print(f"Markdown: {root_path('outputs/group_stage_predictions_adjusted.md')}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
