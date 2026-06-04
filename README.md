@@ -3,6 +3,8 @@
 Proyecto Python para predecir y simular la fase de grupos del Mundial 2026 con
 resultados historicos, ratings Elo, ranking FIFA, Poisson y Monte Carlo.
 
+Contribuciones: ver `CONTRIBUTING.md`.
+
 ## Uso rapido
 
 ```powershell
